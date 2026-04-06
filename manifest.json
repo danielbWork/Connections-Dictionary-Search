@@ -1,0 +1,32 @@
+{
+  "manifest_version": 2,
+  "name": "Connections Dictionary Search",
+  "version": "1.0",
+  "description": "Search selected word in dictionary",
+  "permissions": [
+    "contextMenus",
+    "tabs",
+    "activeTab",
+    "scripting",
+    "*://*.nytimes.com/games/connections/*"
+  ],
+  "background": {
+    "scripts": ["background.js"]
+  }
+  ,
+	"content_scripts": [
+		{
+            "all_frames": true,
+			"matches": [
+"<all_urls>"			],
+			"js": [
+				"content.js"
+			]
+		}
+	],
+  "icons": {
+  "32": "connections_search_icon.svg",
+  "64": "connections_search_icon.svg"
+}
+    
+}
